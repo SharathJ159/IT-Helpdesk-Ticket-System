@@ -1,0 +1,143 @@
+/* Page styling */
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#f4f6f9;
+margin:0;
+padding:20px;
+}
+
+/* Main container */
+.container{
+width:95%;
+max-width:1200px;
+margin:auto;
+}
+
+/* Heading */
+h2{
+text-align:center;
+margin-bottom:25px;
+color:#333;
+}
+
+/* Form styling */
+form{
+display:flex;
+flex-direction:column;
+gap:6px;
+}
+
+/* Input fields */
+input,select,textarea{
+padding:6px;
+border:1px solid #ccc;
+border-radius:4px;
+font-size:14px;
+}
+
+/* Buttons */
+button{
+background:#3498db;
+color:white;
+border:none;
+padding:7px 10px;
+border-radius:4px;
+cursor:pointer;
+font-size:13px;
+}
+
+button:hover{
+background:#2980b9;
+}
+
+/* Table container for scrolling */
+.table-container{
+width:100%;
+overflow-x:auto;
+margin-top:20px;
+}
+
+/* Table styling */
+table{
+width:100%;
+min-width:900px;
+border-collapse:collapse;
+background:white;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Table header */
+th{
+background:#3498db;
+color:white;
+padding:12px;
+text-align:center;
+font-weight:bold;
+}
+
+/* Table cells */
+td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+vertical-align:middle;
+}
+
+/* Alternate row color */
+tr:nth-child(even){
+background:#f9f9f9;
+}
+
+/* Hover effect */
+tr:hover{
+background:#f1f1f1;
+}
+
+/* Update form inside table */
+td form{
+display:flex;
+flex-direction:column;
+gap:4px;
+align-items:center;
+}
+
+/* Link styling */
+a{
+display:block;
+text-align:center;
+margin-top:20px;
+color:#3498db;
+text-decoration:none;
+font-weight:bold;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+.stats{
+display:flex;
+gap:20px;
+justify-content:center;
+margin-bottom:30px;
+}
+
+.card{
+padding:15px 25px;
+border-radius:6px;
+color:white;
+text-align:center;
+min-width:150px;
+}
+
+.open{
+background:#e67e22;
+}
+
+.progress{
+background:#3498db;
+}
+
+.resolved{
+background:#27ae60;
+}

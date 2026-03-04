@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tickets</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Submitted Tickets</h2>
+
+<div class="stats">
+
+<div class="card open">
+Open Tickets
+<h3>{{ open_count }}</h3>
+</div>
+
+<div class="card progress">
+In Progress
+<h3>{{ progress_count }}</h3>
+</div>
+
+<div class="card resolved">
+Resolved Tickets
+<h3>{{ resolved_count }}</h3>
+</div>
+
+</div>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Issue</th>
+<th>Description</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Resolution</th>
+<th>Update</th>
+</tr>
+
+{% for ticket in tickets %}
+
+<tr>
+
+<td>{{ ticket[0] }}</td>
+<td>{{ ticket[1] }}</td>
+<td>{{ ticket[2] }}</td>
+<td>{{ ticket[3] }}</td>
+<td>{{ ticket[4] }}</td>
+<td>{{ ticket[5] }}</td>
+<td>{{ ticket[6] if ticket[6] else "Pending" }}</td>
+
+<td>
+
+<form action="/update/{{ ticket[0] }}" method="POST">
+
+<select name="status">
+<option value="Open" {% if ticket[5]=='Open' %}selected{% endif %}>Open</option>
+<option value="In Progress" {% if ticket[5]=='In Progress' %}selected{% endif %}>In Progress</option>
+<option value="Resolved" {% if ticket[5]=='Resolved' %}selected{% endif %}>Resolved</option>
+<option value="Closed" {% if ticket[5]=='Closed' %}selected{% endif %}>Closed</option>
+</select>
+
+<input type="text" name="resolution" placeholder="Resolution">
+
+<button type="submit">Update</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<a href="/">Raise New Ticket</a>
+
+</div>
+
+</body>
+</html>

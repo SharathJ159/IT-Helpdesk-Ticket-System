@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Raise Ticket</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Raise Support Ticket</h2>
+
+<form action="/submit" method="POST">
+
+<input type="text" name="name" placeholder="Your name" required>
+
+<select name="issue_type">
+<option>Network</option>
+<option>Software</option>
+<option>Hardware</option>
+</select>
+
+<textarea name="description" placeholder="Describe issue"></textarea>
+
+<select name="priority">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+
+<button type="submit">Submit Ticket</button>
+
+</form>
+
+<a href="/tickets">View All Tickets</a>
+
+</div>
+
+</body>
+</html>
